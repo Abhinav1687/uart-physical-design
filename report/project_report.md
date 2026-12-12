@@ -1,4 +1,4 @@
-# Winter Semiconductor School — Week 1 Report
+# UART Physical Design — Project Report
 ## Project I-1: Physical Design of a UART
 
 **Date:** 12 December 2026  

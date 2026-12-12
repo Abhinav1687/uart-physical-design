@@ -1,4 +1,4 @@
-# WSS Project I-1: Physical Design of a UART
+# UART Physical Design | SKY130HD | Verilog | OpenROAD
 
 ## Project overview
 
