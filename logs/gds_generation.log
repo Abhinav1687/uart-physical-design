@@ -1,0 +1,22 @@
+cp /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef ./objects/sky130hd/uart/base/klayout_tech.lef
+/home/abhinav/projects/OpenROAD-flow-scripts/.venv/bin/python3 /home/abhinav/projects/OpenROAD-flow-scripts/flow/util/generate_klayout_tech.py \
+	--template /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/sky130hd.lyt \
+	--output ./objects/sky130hd/uart/base/klayout.lyt \
+	--lef-files ./objects/sky130hd/uart/base/klayout_tech.lef /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef   \
+	--map-files  \
+	
+/home/abhinav/projects/OpenROAD-flow-scripts/.venv/bin/python3 /home/abhinav/projects/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/abhinav/projects/OpenROAD-flow-scripts/flow/logs/sky130hd/uart/base/6_1_merge.log --tee -- \
+        /home/abhinav/projects/OpenROAD-flow-scripts/.venv/bin/python3 /home/abhinav/projects/OpenROAD-flow-scripts/flow/util/def2stream.py \
+        --design-name=uart \
+        --in-def=./results/sky130hd/uart/base/6_final.def \
+        --in-files="/home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds  " \
+        --seal-file="" \
+        --out-file=./results/sky130hd/uart/base/6_1_merged.gds \
+        --tech-file=./objects/sky130hd/uart/base/klayout.lyt \
+        --layer-map=
+[INFO] Reporting cells prior to loading DEF ...
+	/home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:00.57[h:]min:sec. CPU time: user 0.25 sys 0.21 (81%). Peak memory: 103224KB.
+cp results/sky130hd/uart/base/6_1_merged.gds results/sky130hd/uart/base/6_final.gds

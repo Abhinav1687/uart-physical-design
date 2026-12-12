@@ -1,0 +1,11 @@
+VCD info: dumpfile results/uart_tb.vcd opened for output.
+PASS F1: Reset
+PASS F2: UART transmission waveform
+PASS F3: UART reception
+PASS F4: 256-byte loopback, 0 mismatches
+PASS F5: Framing error detection
+PASS F6: Overrun error detection
+-----------------------------------------
+ALL TESTS PASSED: F1 through F6
+-----------------------------------------
+tb/uart_tb.v:320: $finish called at 631840000 (1ps)

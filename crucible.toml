@@ -1,0 +1,10 @@
+[workspace]
+name = "wss-i1-uart"
+id = "wss-i1-uart-8006eb65"
+environment = "wss-i1"
+environments = [ "wss-i1",]
+
+[workspace.metadata]
+managed = false
+created_at = "2026-12-11T22:13:04.729830+00:00"
+created_by = "crucible-core"
