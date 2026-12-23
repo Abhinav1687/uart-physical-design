@@ -14,5 +14,4 @@ export SDC_FILE = $(PROJECT_ROOT)/flow/uart.sdc
 export CORE_UTILIZATION = 30
 export TNS_END_PERCENT = 100
 
-export SETUP_REPAIR_PHASES =
 export SWAP_ARITH_OPERATORS = 0
