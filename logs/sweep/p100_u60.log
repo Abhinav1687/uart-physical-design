@@ -1,0 +1,13 @@
+Run ID: p100_u60
+Period: 100 ns
+Target utilisation: 60%
+ORFS base commit: 122fe36e0a435d654791eea9ac736360b24ab3b3
+
+YOSYS_EXE is set to '/home/abhinav/projects/OpenROAD-flow-scripts/tools/install/yosys/bin/yosys', but it is either not found or not executable.
+make: *** [Makefile:849: check-yosys] Error 1
+
+Make exit code: 2
+GDS exit code: not_run
+Wall-clock seconds: 0
+Final ODB present: no
+Final GDS present: no

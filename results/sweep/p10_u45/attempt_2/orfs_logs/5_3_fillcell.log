@@ -1,0 +1,20 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/uart/p10_u45/5_2_route.odb
+read_sdc ./results/sky130hd/uart/p10_u45/5_2_route.sdc
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING STA-0450] virtual clock vclk_core_clock can not be propagated.
+filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+[INFO DPL-0001] Placed 982 filler instances.
+Design area 5259 um^2 54% utilization.
+write_sdc -no_timestamp ./results/sky130hd/uart/p10_u45/5_3_fillcell.sdc
+write_db ./results/sky130hd/uart/p10_u45/5_3_fillcell.odb
+Elapsed time: 0:00.63[h:]min:sec. CPU time: user 0.50 sys 0.15 (103%). Peak memory: 131296KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb          0        1     1.03      128 625e1fcb08
+5_3_fillcell           .sdc                                       65d55699d6

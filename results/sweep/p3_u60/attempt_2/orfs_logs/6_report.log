@@ -1,0 +1,104 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/uart/p3_u60/6_1_fill.odb
+read_sdc ./results/sky130hd/uart/p3_u60/6_1_fill.sdc
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING STA-0450] virtual clock vclk_core_clock can not be propagated.
+write_sdc -no_timestamp ./results/sky130hd/uart/p3_u60/6_final.sdc
+write_db ./results/sky130hd/uart/p3_u60/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation uart (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 2257 rc segments
+[INFO RCX-0439] Coupling Cap extraction uart ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 52% of 4451 wires extracted
+[INFO RCX-0442] 100% of 4451 wires extracted
+[INFO RCX-0045] Extract 618 nets, 2870 rsegs, 2870 caps, 4702 ccs
+[INFO RCX-0443] 618 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 4.68e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.82e-04 V
+Worstcase IR drop: 9.26e-04 V
+Percentage drop  : 0.05 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 4.68e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 5.72e-04 V
+Average voltage  : 1.40e-04 V
+Average IR drop  : 1.40e-04 V
+Worstcase IR drop: 5.72e-04 V
+Percentage drop  : 0.03 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                               592    1894.32
+  Tap cell                                 99     123.87
+  Clock buffer                             10     137.63
+  Timing Repair Buffer                     68     611.84
+  Inverter                                 12      45.04
+  Clock inverter                            6      51.30
+  Sequential cell                          79    1751.68
+  Multi-Input combinational cell          411    2676.32
+  Total                                  1277    7291.99
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 5398 um^2 74% utilization.
+[ERROR GUI-0077] Cannot mix incompatible Qt library (5.15.18) with this library (5.15.3)
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  GUI-0077
+Signal 6 received
+Stack trace:
+ 0# 0x0000000000F042F7 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/openroad
+ 1# 0x0000000000045CB0 in /usr/lib/x86_64-linux-gnu/libc.so.6
+ 2# pthread_kill in /usr/lib/x86_64-linux-gnu/libc.so.6
+ 3# gsignal in /usr/lib/x86_64-linux-gnu/libc.so.6
+ 4# abort in /usr/lib/x86_64-linux-gnu/libc.so.6
+ 5# 0x00000000000A2B9E in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libstdc++.so.6
+ 6# 0x00000000000AE20C in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libstdc++.so.6
+ 7# 0x00000000000AD1E9 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libstdc++.so.6
+ 8# __gxx_personality_v0 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libstdc++.so.6
+ 9# 0x0000000000016884 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libgcc_s.so.1
+10# _Unwind_Resume in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libgcc_s.so.1
+11# 0x00000000000902F9 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+12# QMessageLogger::fatal(char const*, ...) const in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+13# 0x00000000000A68D0 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+14# 0x00000000000393DE in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+15# QDBusAbstractInterface::QDBusAbstractInterface(QString const&, QString const&, char const*, QDBusConnection const&, QObject*) in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+16# QDBusConnectionInterface::QDBusConnectionInterface(QDBusConnection const&, QObject*) in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+17# 0x000000000001B45B in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+18# 0x000000000001CB16 in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+19# QObject::event(QEvent*) in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+20# QCoreApplication::notifyInternal2(QObject*, QEvent*) in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+21# QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*) in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+22# 0x0000000000313A67 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+23# g_main_context_dispatch in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libglib-2.0.so.0
+24# 0x00000000000AB488 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libglib-2.0.so.0
+25# g_main_context_iteration in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libglib-2.0.so.0
+26# QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+27# QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+28# QThread::exec() in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+29# 0x00000000000191C7 in /usr/lib/x86_64-linux-gnu/libQt5DBus.so.5
+30# 0x00000000000CCCA1 in /home/abhinav/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/openroad/bin/../lib/igny-vendored/libQt5Core.so.5
+31# 0x00000000000A3EDA in /usr/lib/x86_64-linux-gnu/libc.so.6
+32# 0x000000000013770C in /usr/lib/x86_64-linux-gnu/libc.so.6
+Elapsed time: 0:01.07[h:]min:sec. CPU time: user 1.01 sys 0.22 (114%). Peak memory: 149216KB.

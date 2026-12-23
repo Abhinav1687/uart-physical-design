@@ -1,0 +1,104 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/uart/heldout_p2p5_u50/2_floorplan.odb
+read_sdc ./results/sky130hd/uart/heldout_p2p5_u50/2_floorplan.sdc
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+global_placement -skip_io -density 0.6 -pad_left 0 -pad_right 0
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  1.380  2.720 ) ( 96.140 95.200 ) um
+[INFO GPL-0016] Core area:                    8763.405 um^2
+[INFO GPL-0036] Movable instances area:       4569.382 um^2
+[INFO GPL-0037] Total instances area:         4704.512 um^2
+[INFO GPL-0035] Pin density area adjust:       485.007 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               637
+[INFO GPL-0007] Movable instances:                 529
+[INFO GPL-0008] Fixed instances:                   108
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    568
+[INFO GPL-0011] Number of pins:                   1899
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 97.520 97.520 ) um
+[INFO GPL-0013] Placement BBox: (  1.380  2.720 ) ( 96.140 95.200 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  8763.405 um^2
+[INFO GPL-0017] Fixed instances area:          135.130 um^2
+[INFO GPL-0018] Movable instances area:       5054.389 um^2
+[INFO GPL-0019] Utilization:                    58.579 %
+[INFO GPL-0020] Standard cells area:          5054.389 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 529	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      9.555 um^2
+[INFO GPL-0025] Ideal bin area:                 15.924 um^2
+[INFO GPL-0026] Ideal bin count:                   550
+[INFO GPL-0027] Total bin area:               8763.405 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       5.923 *  5.780 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9838 |  1.106023e+03 |   +0.00% |  5.48e-14 |      
+       10 |   0.9770 |  9.904280e+02 |  -10.45% |  8.92e-14 |      
+       20 |   0.9761 |  9.886470e+02 |   -0.18% |  1.45e-13 |      
+       30 |   0.9759 |  9.889100e+02 |   +0.03% |  2.37e-13 |      
+       40 |   0.9760 |  9.887950e+02 |   -0.01% |  3.86e-13 |      
+       50 |   0.9759 |  9.890380e+02 |   +0.02% |  6.28e-13 |      
+       60 |   0.9755 |  9.895670e+02 |   +0.05% |  1.02e-12 |      
+       70 |   0.9750 |  9.904620e+02 |   +0.09% |  1.67e-12 |      
+       80 |   0.9738 |  9.922060e+02 |   +0.18% |  2.71e-12 |      
+       90 |   0.9712 |  9.968260e+02 |   +0.47% |  4.42e-12 |      
+      100 |   0.9679 |  1.007622e+03 |   +1.08% |  7.20e-12 |      
+      110 |   0.9677 |  1.040387e+03 |   +3.25% |  1.17e-11 |      
+      120 |   0.9460 |  1.168120e+03 |  +12.28% |  1.91e-11 |      
+      130 |   0.9313 |  1.348306e+03 |  +15.43% |  3.11e-11 |      
+      140 |   0.9054 |  1.735219e+03 |  +28.70% |  5.07e-11 |      
+      150 |   0.8830 |  2.158154e+03 |  +24.37% |  8.26e-11 |      
+      160 |   0.8640 |  2.272632e+03 |   +5.30% |  1.35e-10 |      
+      170 |   0.8266 |  2.772783e+03 |  +22.01% |  2.19e-10 |      
+      180 |   0.7893 |  3.121843e+03 |  +12.59% |  3.57e-10 |      
+      190 |   0.7473 |  3.559068e+03 |  +14.01% |  5.81e-10 |      
+      200 |   0.7140 |  3.936558e+03 |  +10.61% |  9.47e-10 |      
+      210 |   0.6591 |  4.411984e+03 |  +12.08% |  1.54e-09 |      
+      220 |   0.6246 |  4.801155e+03 |   +8.82% |  2.51e-09 |      
+      230 |   0.5796 |  5.134885e+03 |   +6.95% |  4.09e-09 |      
+      240 |   0.5280 |  5.472492e+03 |   +6.57% |  6.66e-09 |      
+      250 |   0.4834 |  5.753348e+03 |   +5.13% |  1.09e-08 |      
+      260 |   0.4314 |  6.005790e+03 |   +4.39% |  1.77e-08 |      
+      270 |   0.3787 |  6.274530e+03 |   +4.47% |  2.88e-08 |      
+      280 |   0.3270 |  6.444200e+03 |   +2.70% |  4.55e-08 |      
+      290 |   0.2881 |  6.533853e+03 |   +1.39% |  6.71e-08 |      
+      300 |   0.2534 |  6.645497e+03 |   +1.71% |  9.88e-08 |      
+      310 |   0.2221 |  6.735593e+03 |   +1.36% |  1.46e-07 |      
+      320 |   0.1889 |  6.833493e+03 |   +1.45% |  2.14e-07 |      
+      330 |   0.1567 |  6.896070e+03 |   +0.92% |  3.16e-07 |      
+      340 |   0.1330 |  6.961986e+03 |   +0.96% |  4.65e-07 |      
+      350 |   0.1095 |  7.023653e+03 |   +0.89% |  6.85e-07 |      
+      355 |   0.0980 |  7.046143e+03 |          |  8.65e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 355
+[INFO GPL-1002] Placed Cell Area             5054.3894
+[INFO GPL-1003] Available Free Area          8628.2752
+[INFO GPL-1004] Minimum Feasible Density        0.5900 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.6509
+[INFO GPL-1008]     - For 80% usage of free space: 0.7322
+[INFO GPL-1014] Final placement area: 5054.39 (+0.00%)
+Design area 4705 um^2 54% utilization.
+write_sdc -no_timestamp ./results/sky130hd/uart/heldout_p2p5_u50/3_1_place_gp_skip_io.sdc
+write_db ./results/sky130hd/uart/heldout_p2p5_u50/3_1_place_gp_skip_io.odb
+Elapsed time: 0:00.81[h:]min:sec. CPU time: user 4.47 sys 0.11 (565%). Peak memory: 128556KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_1_place_gp_skip_io   .odb          0        5     5.65      125 a95311d5a7
+3_1_place_gp_skip_io   .sdc                                       160169fa7a

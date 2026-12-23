@@ -206,3 +206,46 @@ reports and screenshots.
 - `LICENSE` — Project license.
 - `THIRD_PARTY.md` — Third-party source attribution.
 - `AI_USE.md` — AI-use disclosure.
+
+## 10. Week 2 timing and utilisation sweep
+
+The Week 2 sweep covers four clock periods (100, 10, 4 and 3 ns) at 30%, 45% and 60% target utilisation. The held-out run is 2.5 ns / 50%. Supplemental boundary tests at 2.5 ns / 45% and 2 ns / 45% are recorded separately.
+
+### Running the sweep
+
+Run the main sweep after configuring the ORFS and Crucible environment:
+
+```bash
+./scripts/run_sweep.sh
+python3 scripts/collect_results.py
+```
+
+Run the held-out test separately:
+
+```bash
+RUN_ID=heldout_p2p5_u50 ./scripts/run_heldout.sh
+python3 scripts/collect_results.py
+```
+
+### Results
+
+The main sweep completed all 12 parameter combinations. All 12 produced final layouts with positive setup and hold slack and zero detailed-route violations.
+
+The held-out 2.5 ns / 50% run passed with setup WNS of +0.10 ns and hold WNS of +0.48 ns.
+
+The supplemental 2.5 ns / 45% run also passed, with setup WNS of +0.14 ns.
+
+The supplemental 2 ns / 45% run failed setup timing during global routing, with WNS of -0.30 ns. It did not produce a final layout.
+
+The results collector generates:
+
+- `results/sweep/summary.csv` — machine-readable results.
+- `results/sweep/summary.md` — formatted results table.
+- `results/sweep/critical_paths.md` — critical path startpoints and endpoints.
+
+### Reproducibility and limitations
+
+The flow uses the compatibility patch in `patches/orfs-openroad-compat.patch`. Apply it to the documented ORFS version before running the sweep. See the earlier sections of this README for environment setup and physical-verification limitations.
+
+Some completed runs return a nonzero Make exit code because of a Qt GUI-0077 error after the final outputs have been written. Check for the final ODB and GDS files, and the separate GDS-generation result, rather than treating that GUI error alone as a design failure.
+

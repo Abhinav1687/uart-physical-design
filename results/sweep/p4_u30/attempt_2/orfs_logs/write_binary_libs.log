@@ -1,0 +1,8 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+Skipping binary Liberty cache: unsupported by this OpenROAD build.
+ORFS will use the original text Liberty files.
+Elapsed time: 0:00.12[h:]min:sec. CPU time: user 0.06 sys 0.06 (108%). Peak memory: 97124KB.

@@ -6,6 +6,40 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ORFS_ROOT="${ORFS_ROOT:-$HOME/projects/OpenROAD-flow-scripts}"
 FLOW_DIR="$ORFS_ROOT/flow"
 
+# I use the same Python and EDA tools that worked for my Week 1 run.
+if [[ -f "$ORFS_ROOT/.venv/bin/activate" ]]; then
+    source "$ORFS_ROOT/.venv/bin/activate"
+fi
+
+YOSYS_EXE="$HOME/Crucible/tools/yosys/0.63.0/tool_bin/yosys"
+OPENROAD_EXE="$HOME/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/tool_bin/openroad"
+
+if [[ ! -x "$YOSYS_EXE" ]]; then
+    YOSYS_EXE="$(command -v yosys || true)"
+fi
+
+if [[ ! -x "$OPENROAD_EXE" ]]; then
+    OPENROAD_EXE="$(command -v openroad || true)"
+fi
+
+if [[ -z "$YOSYS_EXE" || ! -x "$YOSYS_EXE" ]]; then
+    echo "ERROR: Yosys not found. Activate the Crucible tool environment." >&2
+    exit 1
+fi
+
+if [[ -z "$OPENROAD_EXE" || ! -x "$OPENROAD_EXE" ]]; then
+    echo "ERROR: OpenROAD not found. Activate the Crucible tool environment." >&2
+    exit 1
+fi
+
+export YOSYS_EXE OPENROAD_EXE
+export PATH="$(dirname "$YOSYS_EXE"):$(dirname "$OPENROAD_EXE"):$PATH"
+
+echo "Using Yosys: $YOSYS_EXE"
+"$YOSYS_EXE" -V
+echo "Using OpenROAD: $OPENROAD_EXE"
+"$OPENROAD_EXE" -version
+
 SWEEP_DIR="$PROJECT_ROOT/results/sweep"
 SDC_DIR="$SWEEP_DIR/sdc"
 LOG_DIR="$PROJECT_ROOT/logs/sweep"
@@ -36,14 +70,25 @@ for period in "${periods[@]}"; do
 
         run_id="p${period}_u${util}"
 
-        if grep -q "^${run_id}," "$STATUS_CSV"; then
-            echo "Already recorded; skipping $run_id"
+        # I can run just one combination while testing the setup.
+        if [[ -n "${ONLY_RUN:-}" && "$run_id" != "$ONLY_RUN" ]]; then
+            continue
+        fi
+
+        # Skip only runs that actually produced both final files.
+        completed=$(awk -F, -v id="$run_id"             '$1==id && $7=="yes" && $8=="yes" {ok=1} END {print ok+0}'             "$STATUS_CSV")
+
+        if [[ "$completed" == "1" ]]; then
+            echo "Already completed; skipping $run_id"
             continue
         fi
 
         sdc_file="$SDC_DIR/${run_id}.sdc"
-        run_log="$LOG_DIR/${run_id}.log"
-        output_dir="$SWEEP_DIR/$run_id"
+        # Keep each attempt separate so I don't lose earlier failure logs.
+        attempt=$(awk -F, -v id="$run_id"             '$1==id {n++} END {print n+1}' "$STATUS_CSV")
+
+        run_log="$LOG_DIR/${run_id}_attempt${attempt}.log"
+        output_dir="$SWEEP_DIR/$run_id/attempt_${attempt}"
 
         result_dir="$FLOW_DIR/results/sky130hd/uart/$run_id"
         orfs_log_dir="$FLOW_DIR/logs/sky130hd/uart/$run_id"
@@ -54,7 +99,7 @@ for period in "${periods[@]}"; do
         # Create a period-specific SDC while retaining 20% I/O delays.
         awk -v p="$period" '
             /^set clk_period / {
-                print "set clk_period " p ".0"
+                printf "set clk_period %.3f\n", p+0
                 next
             }
             { print }

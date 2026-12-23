@@ -1,0 +1,138 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/uart/p2_u45/1_synth.odb
+read_sdc ./results/sky130hd/uart/p2_u45/1_synth.sdc
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/global_connect.tcl
+global_connect
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 529
+initialize_floorplan -utilization 45 -aspect_ratio 1.0 -core_space 1.0 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 45.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.380, 2.720).
+[INFO IFP-0001] Added 36 rows of 218 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 102.685 102.685 ) um
+[INFO IFP-0101] Core BBox: (  1.380  2.720 ) ( 101.660 100.640 ) um
+[INFO IFP-0102] Core area:                         9819.418 um^2
+[INFO IFP-0103] Total instances area:              4561.875 um^2
+[INFO IFP-0104] Effective utilization:                0.465
+[INFO IFP-0105] Number of instances:                    529
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0094] Found 40 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 40 out of 40 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.583 |      -12.1 |      -10.9 |     40 | uart_tx_inst.data_reg\[0\]$_DFFE_PP_/DE
+      10* |       0 |       5 |        0 |      0 |     4 |    +0.4% |   -0.289 |       -3.7 |       -5.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      13* |       0 |       5 |        0 |      0 |     2 |    +0.4% |   -0.246 |       -3.3 |       -4.6 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      20* |       0 |       9 |        0 |      0 |     4 |    +0.8% |   -0.246 |       -2.9 |       -4.3 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      29* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      30* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      31* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      33* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      35* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      37* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      39* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      40* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      41* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      43* |       0 |      14 |        0 |      0 |     7 |    +1.3% |   -0.246 |       -2.5 |       -3.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      45* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      46* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      47* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      48* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      49* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      50* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      50* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      51* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      52* |       0 |      15 |        0 |      0 |     7 |    +1.3% |   -0.237 |       -2.5 |       -3.7 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      60* |       0 |      19 |        0 |      0 |    10 |    +1.7% |   -0.237 |       -2.3 |       -3.3 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      70* |       0 |      26 |        0 |      0 |    13 |    +2.2% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      75* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      76* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      77* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      78* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      79* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      80* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      80* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      81* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      82* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      83* |       0 |      29 |        0 |      0 |    15 |    +2.4% |   -0.237 |       -2.0 |       -3.0 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      85* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      86* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      87* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      88* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      89* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      90* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      90* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      91* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      92* |       0 |      30 |        0 |      0 |    15 |    +2.5% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      94* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      95* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      96* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      97* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      98* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      99* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+      99* |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     40 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+    final |       0 |      31 |        0 |      0 |    15 |    +2.7% |   -0.237 |       -2.0 |       -2.9 |     18 | uart_rx_inst.data_reg\[0\]$_SDFFCE_PP0P_/DE
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 31 instances: 31 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 15 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 0.49s
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 4683 um^2 48% utilization.
+write_sdc -no_timestamp ./results/sky130hd/uart/p2_u45/2_1_floorplan.sdc
+write_db ./results/sky130hd/uart/p2_u45/2_1_floorplan.odb
+Elapsed time: 0:01.19[h:]min:sec. CPU time: user 1.04 sys 0.45 (125%). Peak memory: 148544KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          1        1     1.25      145 3e392eb001
+2_1_floorplan          .sdc                                       a9d3bce79d

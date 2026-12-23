@@ -1,0 +1,16 @@
+run_id,role,period_ns,target_util_pct,synth_cells,synth_area_um2,final_area_um2,final_util_pct,setup_slack_ns,setup_tns_ns,hold_slack_ns,power_mW,wirelength_um,via_count,drc_count,runtime_s,timing_stage,critical_startpoint,critical_endpoint,result
+p100_u30,main,100,30,529,4561.88,5401.0,37.0,77.44,0.0,0.47,0.14400000000000002,11237.0,3980,0,100,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p100_u45,main,100,45,529,4561.88,5298.0,54.0,77.52,0.0,0.47,0.14100000000000001,11056.0,3952,0,100,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p100_u60,main,100,60,529,4561.88,5220.0,72.0,77.53,0.0,0.47,0.13699999999999998,10642.0,4013,0,104,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p10_u30,main,10,30,529,4561.88,5401.0,37.0,5.45,0.0,0.46,1.4400000000000002,11146.0,3904,0,117,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p10_u45,main,10,45,529,4561.88,5259.0,54.0,5.52,0.0,0.48,1.3699999999999999,11119.0,3951,0,114,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p10_u60,main,10,60,529,4561.88,5234.0,72.0,5.51,0.0,0.48,1.39,10787.0,4024,0,131,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p4_u30,main,4,30,529,4561.88,5469.0,37.0,0.66,0.0,0.47,3.76,11487.0,3980,0,139,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p4_u45,main,4,45,529,4561.88,5314.0,54.0,0.76,0.0,0.47,3.52,11034.0,3936,0,111,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p4_u60,main,4,60,529,4561.88,5286.0,72.0,0.64,0.0,0.48,3.6,10700.0,4032,0,122,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+p3_u30,main,3,30,529,4561.88,5604.0,38.0,0.11,0.0,0.47,4.9399999999999995,11503.0,4087,0,122,6_finish,prescale[0] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[18]$_SDFFE_PP0P_,PASS
+p3_u45,main,3,45,529,4561.88,5436.0,55.0,0.24,0.0,0.48,4.68,11434.0,4053,0,99,6_finish,prescale[1] (input port clocked by vclk_core_clock),uart_rx_inst.prescale_reg[12]$_SDFFE_PP0P_,PASS
+p3_u60,main,3,60,529,4561.88,5398.0,74.0,0.15,0.0,0.48,4.68,11102.0,4147,0,127,6_finish,prescale[1] (input port clocked by vclk_core_clock),uart_rx_inst.prescale_reg[13]$_SDFFE_PP0P_,PASS
+heldout_p2p5_u50,held-out,2.5,50,529,4561.88,5644.0,64.0,0.1,0.0,0.48,5.7299999999999995,11301.0,4103,0,80,6_finish,prescale[5] (input port clocked by vclk_core_clock),uart_rx_inst.prescale_reg[18]$_SDFFE_PP0P_,PASS
+p2.5_u45,supplemental,2.5,45,529,4561.88,5758.0,59.0,0.14,0.0,0.47,5.97,11664.0,4154,0,106,6_finish,prescale[5] (input port clocked by vclk_core_clock),uart_tx_inst.prescale_reg[16]$_SDFFE_PP0P_,PASS
+p2_u45,supplemental,2,45,529,4561.88,,,-0.3,-11.89,0.52,,,,,155,5_global_route,uart_rx_inst.prescale_reg[9]$_SDFFE_PP0P_,uart_rx_inst.data_reg[4]$_SDFFCE_PP0P_,SETUP_FAIL

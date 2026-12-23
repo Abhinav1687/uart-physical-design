@@ -1,0 +1,6 @@
+violation type: Metal Spacing
+	srcs: net:prescale[3] net:VSS
+	bbox = (124.2800, 62.7250) - (124.3000, 62.7500) on Layer met3
+violation type: Metal Spacing
+	srcs: net:m_axis_tready net:VSS
+	bbox = (124.2800, 84.4850) - (124.3000, 84.5100) on Layer met3

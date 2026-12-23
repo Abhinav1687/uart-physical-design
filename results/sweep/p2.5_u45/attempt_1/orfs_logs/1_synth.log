@@ -1,0 +1,14 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+[INFO ODB-0227] LEF file: /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/abhinav/projects/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+link_design uart
+read_sdc ./results/sky130hd/uart/p2.5_u45/1_2_yosys.sdc
+[ERROR STA-0572] period '2.5.0' is not a positive float.
+Writing failure checkpoint ./results/sky130hd/uart/p2.5_u45/1_synth-failed.odb
+Error: 1_2_yosys.sdc, 10 STA-0572
+Elapsed time: 0:00.72[h:]min:sec. CPU time: user 0.58 sys 0.13 (98%). Peak memory: 128792KB.
