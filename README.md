@@ -248,4 +248,3 @@ The results collector generates:
 The flow uses the compatibility patch in `patches/orfs-openroad-compat.patch`. Apply it to the documented ORFS version before running the sweep. See the earlier sections of this README for environment setup and physical-verification limitations.
 
 Some completed runs return a nonzero Make exit code because of a Qt GUI-0077 error after the final outputs have been written. Check for the final ODB and GDS files, and the separate GDS-generation result, rather than treating that GUI error alone as a design failure.
-
